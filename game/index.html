@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Ridge Grand Prix</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #10140f; overflow: hidden; font-family: "Segoe UI", system-ui, sans-serif; }
+  #wrap { position: relative; width: 1280px; height: 800px; margin: 0 auto; }
+  #game { display: block; width: 1280px; height: 800px; background: #3e7a35; }
+  .hud { position: absolute; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.7); user-select: none; pointer-events: none; }
+  #hud-lap { top: 16px; left: 20px; font-size: 30px; font-weight: 800; letter-spacing: 1px; }
+  #hud-time { top: 16px; left: 50%; transform: translateX(-50%); font-size: 26px; font-weight: 700; text-align: center; }
+  #hud-best { top: 48px; left: 50%; transform: translateX(-50%); font-size: 15px; font-weight: 600; opacity: 0.85; text-align: center; }
+  #hud-pos { top: 16px; right: 20px; font-size: 30px; font-weight: 800; text-align: right; }
+  #hud-pos small { display: block; font-size: 13px; font-weight: 600; opacity: 0.85; letter-spacing: 2px; }
+  #speedo { right: 20px; bottom: 18px; text-align: right; }
+  #hud-speed { font-size: 64px; font-weight: 800; line-height: 0.9; }
+  #speedo small { display: block; font-size: 16px; font-weight: 700; letter-spacing: 3px; opacity: 0.9; }
+  #minimap { position: absolute; left: 20px; bottom: 18px; width: 220px; height: 160px; border-radius: 8px; }
+  #hud-message { top: 38%; left: 50%; transform: translate(-50%, -50%); font-size: 96px; font-weight: 900; letter-spacing: 4px; color: #ffd23f; }
+  .panel { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: rgba(12, 18, 12, 0.88); border: 2px solid #ffd23f; border-radius: 14px; padding: 28px 36px; color: #fff; text-align: center; width: 560px; }
+  .panel h1 { font-size: 42px; color: #ffd23f; letter-spacing: 1px; margin-bottom: 6px; }
+  .panel h2 { font-size: 15px; font-weight: 600; opacity: 0.85; margin-bottom: 18px; }
+  .panel p { font-size: 16px; line-height: 1.55; margin-bottom: 10px; }
+  .panel .keys { font-size: 15px; background: rgba(255,255,255,0.08); border-radius: 8px; padding: 10px; margin: 14px 0; }
+  .panel .go { font-size: 20px; font-weight: 800; color: #ffd23f; margin-top: 12px; }
+  .hidden { display: none !important; }
+  .result-head { font-size: 26px; font-weight: 800; color: #ffd23f; margin-bottom: 4px; }
+  .result-sub { font-size: 15px; opacity: 0.85; margin-bottom: 14px; }
+  .result-row { display: flex; justify-content: space-between; font-size: 18px; padding: 6px 12px; border-radius: 6px; }
+  .result-row.you { background: rgba(255, 210, 63, 0.18); font-weight: 800; }
+  .result-hint { margin-top: 16px; font-size: 15px; opacity: 0.8; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="800"></canvas>
+  <div id="hud-lap" class="hud">LAP 1/3</div>
+  <div id="hud-time" class="hud">0:00.00</div>
+  <div id="hud-best" class="hud">BEST --:--.--</div>
+  <div id="hud-pos" class="hud">4th / 4<small>POSITION</small></div>
+  <div id="speedo" class="hud"><span id="hud-speed">0</span><small>KM/H</small></div>
+  <canvas id="minimap" width="220" height="160"></canvas>
+  <div id="hud-message" class="hud"></div>
+  <div id="title-panel" class="panel">
+    <h1>EMBER RIDGE</h1>
+    <h2>GRAND PRIX &mdash; 3 LAPS &middot; 4 CARS &middot; ONE RIDGE</h2>
+    <p>Race the sunset ridge: brake early for the hairpin, carry speed through
+    the S-curves, and hold off Comet, Vesper and Juniper to the chequered flag.</p>
+    <div class="keys">DRIVE &mdash; Arrow keys or WASD &nbsp;&middot;&nbsp; PAUSE &mdash; P &nbsp;&middot;&nbsp; RESTART &mdash; R</div>
+    <div class="go">Press Enter or click to start</div>
+  </div>
+  <div id="results-panel" class="panel hidden">
+    <h1>RACE COMPLETE</h1>
+    <div id="results-body"></div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
